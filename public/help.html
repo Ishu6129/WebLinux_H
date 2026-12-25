@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-ZsO8NZVkYBqJSoDZsjgESGOfja3uw3e/SZa+g4N8E/c='">
+<title>Command guide: browser-linux</title>
+<style>
+:root { --bg:#101a24; --card:#172533; --line:#2c4054; --text:#d8e1e8; --muted:#93a8ba; --ok:#7fd88f; --link:#82b7ff; }
+* { box-sizing: border-box; }
+
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; }
+code, pre, h3 { font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+.layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem; max-width: 70rem; margin: auto; padding: 2rem 1.5rem; }
+nav { position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow: auto; }
+nav strong { display: block; margin-top: 1rem; }
+nav div { display: flex; flex-wrap: wrap; gap: 0 .8rem; }
+h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+h2 { margin: 3rem 0 1rem; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; scroll-margin-top: 1rem; }
+section:target { border-color: var(--ok); }
+h3 { margin: 0; color: var(--ok); }
+p { margin: .4rem 0; }
+.muted { color: var(--muted); }
+pre { background: var(--bg); border-radius: 6px; padding: .8rem 1rem; margin: .6rem 0 0; overflow-x: auto; line-height: 1.45; }
+pre b { color: var(--ok); font-weight: 600; }
+@media (max-width: 45rem) { .layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; } nav { position: static; max-height: none; } }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Commands"><a href="index.html">Back to the terminal</a>
+<strong>Files and folders</strong><div><a href="#pwd">pwd</a><a href="#cd">cd</a><a href="#ls">ls</a><a href="#mkdir">mkdir</a><a href="#rmdir">rmdir</a><a href="#touch">touch</a><a href="#rm">rm</a><a href="#cp">cp</a><a href="#mv">mv</a><a href="#ln">ln</a><a href="#chmod">chmod</a><a href="#du">du</a><a href="#file">file</a></div>
+<strong>Text</strong><div><a href="#cat">cat</a><a href="#echo">echo</a><a href="#head">head</a><a href="#tail">tail</a><a href="#wc">wc</a><a href="#grep">grep</a><a href="#find">find</a><a href="#sort">sort</a><a href="#uniq">uniq</a><a href="#diff">diff</a><a href="#xargs">xargs</a><a href="#gzip">gzip</a><a href="#gunzip">gunzip</a></div>
+<strong>Editor and viewer</strong><div><a href="#nano">nano</a><a href="#less">less</a><a href="#open">open</a></div>
+<strong>Shell</strong><div><a href="#man">man</a><a href="#guide">guide</a><a href="#help">help</a><a href="#history">history</a><a href="#alias">alias</a><a href="#unalias">unalias</a><a href="#export">export</a><a href="#env">env</a><a href="#date">date</a><a href="#clear">clear</a><a href="#reset">reset</a></div>
+</nav>
+<main>
+<h1>Command guide</h1>
+<p class="muted">Type <code>man grep</code> in the terminal to jump to a command. Dates and sizes in examples will differ on your machine.</p>
+<p>Examples start with these files in your home folder:</p>
+<pre>echo -e "banana\napple\napple" &gt; fruits.txt
+echo -e "banana\ncherry" &gt; other.txt
+mkdir docs
+echo hello &gt; docs/note.txt</pre>
+<h2>Operators and keys</h2>
+<section>
+<p>Pipes <code>|</code>, redirects <code>&gt; &gt;&gt; &lt;</code>, chaining <code>&amp;&amp; || ;</code>, quotes, <code>$VAR</code>, <code>$?</code>, <code>~</code> and wildcards <code>* ? [ ]</code>.</p>
+<p>Up and Down: history. Tab: complete. Ctrl+L: clear. Ctrl+C: discard the line. Ctrl+A, E: start, end. Ctrl+U, K: delete to start, end.</p>
+</section>
+<h2>Files and folders</h2>
+<section id="pwd">
+<h3>pwd</h3>
+<p>Show the current folder.</p>
+<p class="muted">Syntax: <code>pwd</code></p>
+<pre><b>$ pwd</b>
+/home/user
+</pre>
+</section>
+<section id="cd">
+<h3>cd</h3>
+<p>Change folder. With no folder, go home.</p>
+<p class="muted">Syntax: <code>cd [folder]</code></p>
+<pre><b>$ cd docs &amp;&amp; pwd</b>
+/home/user/docs
+</pre>
+</section>
+<section id="ls">
+<h3>ls</h3>
+<p>List files.</p>
+<p class="muted">Syntax: <code>ls [-l -a -R -h -1] [path]</code></p>
+<pre><b>$ ls</b>
+docs
+fruits.txt
+other.txt
+README.txt
+</pre>
+</section>
+<section id="mkdir">
+<h3>mkdir</h3>
+<p>Create a folder. -p creates parents.</p>
+<p class="muted">Syntax: <code>mkdir [-p] folder</code></p>
+<pre><b>$ mkdir -p a/b &amp;&amp; ls a</b>
+b
+</pre>
+</section>
+<section id="rmdir">
+<h3>rmdir</h3>
+<p>Remove an empty folder.</p>
+<p class="muted">Syntax: <code>rmdir folder</code></p>
+<pre><b>$ mkdir tmp &amp;&amp; rmdir tmp &amp;&amp; ls</b>
+docs
+fruits.txt
+other.txt
+README.txt
+</pre>
+</section>
+<section id="touch">
+<h3>touch</h3>
+<p>Create an empty file or update its time.</p>
+<p class="muted">Syntax: <code>touch file</code></p>
+<pre><b>$ touch new.txt &amp;&amp; ls new.txt</b>
+new.txt
+</pre>
+</section>
+<section id="rm">
+<h3>rm</h3>
+<p>Delete. -r for folders, -i asks first.</p>
+<p class="muted">Syntax: <code>rm [-r -f -i] path</code></p>
+<pre><b>$ rm -r docs &amp;&amp; ls</b>
+fruits.txt
+other.txt
+README.txt
+</pre>
+</section>
+<section id="cp">
+<h3>cp</h3>
+<p>Copy.</p>
+<p class="muted">Syntax: <code>cp [-r] source target</code></p>
+<pre><b>$ cp fruits.txt copy.txt &amp;&amp; cat copy.txt</b>
+banana
+apple
+apple
+</pre>
+</section>
+<section id="mv">
+<h3>mv</h3>
+<p>Move or rename.</p>
+<p class="muted">Syntax: <code>mv source target</code></p>
+<pre><b>$ mv other.txt docs &amp;&amp; ls docs</b>
+note.txt
+other.txt
+</pre>
+</section>
+<section id="ln">
+<h3>ln</h3>
+<p>Create a symbolic link.</p>
+<p class="muted">Syntax: <code>ln -s target link</code></p>
+<pre><b>$ ln -s docs/note.txt n &amp;&amp; cat n</b>
+hello
+</pre>
+</section>
+<section id="chmod">
+<h3>chmod</h3>
+<p>Change permissions (644 or u+x).</p>
+<p class="muted">Syntax: <code>chmod mode file</code></p>
+<pre><b>$ chmod u-r fruits.txt; cat fruits.txt</b>
+cat: fruits.txt: Permission denied
+</pre>
+</section>
+<section id="du">
+<h3>du</h3>
+<p>Show size (KB by default).</p>
+<p class="muted">Syntax: <code>du [-s -h] [path]</code></p>
+<pre><b>$ du -sh docs</b>
+0.0K	docs
+</pre>
+</section>
+<section id="file">
+<h3>file</h3>
+<p>Show the type of a path.</p>
+<p class="muted">Syntax: <code>file path</code></p>
+<pre><b>$ file docs fruits.txt</b>
+docs: directory
+fruits.txt: text
+</pre>
+</section>
+<h2>Text</h2>
+<section id="cat">
+<h3>cat</h3>
+<p>Print files.</p>
+<p class="muted">Syntax: <code>cat [file...]</code></p>
+<pre><b>$ cat fruits.txt</b>
+banana
+apple
+apple
+</pre>
+</section>
+<section id="echo">
+<h3>echo</h3>
+<p>Print text.</p>
+<p class="muted">Syntax: <code>echo [-n -e] text</code></p>
+<pre><b>$ echo -e "a\nb"</b>
+a
+b
+</pre>
+</section>
+<section id="head">
+<h3>head</h3>
+<p>First N lines (default 10).</p>
+<p class="muted">Syntax: <code>head [-n N] [file]</code></p>
+<pre><b>$ head -n 1 fruits.txt</b>
+banana
+</pre>
+</section>
+<section id="tail">
+<h3>tail</h3>
+<p>Last N lines (default 10).</p>
+<p class="muted">Syntax: <code>tail [-n N] [file]</code></p>
+<pre><b>$ tail -n 1 fruits.txt</b>
+apple
+</pre>
+</section>
+<section id="wc">
+<h3>wc</h3>
+<p>Count lines, words and bytes.</p>
+<p class="muted">Syntax: <code>wc [-l -w -c] [file]</code></p>
+<pre><b>$ wc fruits.txt</b>
+3 3 19 fruits.txt
+</pre>
+</section>
+<section id="grep">
+<h3>grep</h3>
+<p>Find matching lines. Uses JavaScript regex.</p>
+<p class="muted">Syntax: <code>grep [-i -r -n -v -c] pattern [file]</code></p>
+<pre><b>$ grep -n apple fruits.txt</b>
+2:apple
+3:apple
+</pre>
+</section>
+<section id="find">
+<h3>find</h3>
+<p>Search for paths.</p>
+<p class="muted">Syntax: <code>find [path] [-name p] [-type f|d|l] [-maxdepth N]</code></p>
+<pre><b>$ find . -name "*.txt"</b>
+./docs/note.txt
+./fruits.txt
+./other.txt
+./README.txt
+</pre>
+</section>
+<section id="sort">
+<h3>sort</h3>
+<p>Sort lines.</p>
+<p class="muted">Syntax: <code>sort [-r -n -u] [file]</code></p>
+<pre><b>$ sort -u fruits.txt</b>
+apple
+banana
+</pre>
+</section>
+<section id="uniq">
+<h3>uniq</h3>
+<p>Merge repeated neighbouring lines.</p>
+<p class="muted">Syntax: <code>uniq [-c -d] [file]</code></p>
+<pre><b>$ uniq -c fruits.txt</b>
+      1 banana
+      2 apple
+</pre>
+</section>
+<section id="diff">
+<h3>diff</h3>
+<p>Show differences in unified format.</p>
+<p class="muted">Syntax: <code>diff file1 file2</code></p>
+<pre><b>$ diff fruits.txt other.txt</b>
+--- fruits.txt
++++ other.txt
+@@ -1,3 +1,2 @@
+ banana
+-apple
+-apple
++cherry
+</pre>
+</section>
+<section id="xargs">
+<h3>xargs</h3>
+<p>Pass input words to a command as arguments.</p>
+<p class="muted">Syntax: <code>xargs command</code></p>
+<pre><b>$ echo fruits.txt | xargs wc -l</b>
+3 fruits.txt
+</pre>
+</section>
+<section id="gzip">
+<h3>gzip</h3>
+<p>Compress a file to file.gz.</p>
+<p class="muted">Syntax: <code>gzip file</code></p>
+<pre><b>$ gzip fruits.txt &amp;&amp; ls</b>
+docs
+fruits.txt.gz
+other.txt
+README.txt
+</pre>
+</section>
+<section id="gunzip">
+<h3>gunzip</h3>
+<p>Decompress.</p>
+<p class="muted">Syntax: <code>gunzip file.gz</code></p>
+<pre><b>$ gzip fruits.txt &amp;&amp; gunzip fruits.txt.gz &amp;&amp; cat fruits.txt</b>
+banana
+apple
+apple
+</pre>
+</section>
+<h2>Editor and viewer</h2>
+<section id="nano">
+<h3>nano</h3>
+<p>Edit a file.</p>
+<p class="muted">Syntax: <code>nano file</code></p>
+<p>Ctrl+O save, Ctrl+X exit, Ctrl+K cut line, Ctrl+U paste, Ctrl+G help.</p>
+</section>
+<section id="less">
+<h3>less</h3>
+<p>Read a file or piped input page by page.</p>
+<p class="muted">Syntax: <code>less [file]</code></p>
+<p>Space next page, b back, q quit.</p>
+</section>
+<section id="open">
+<h3>open</h3>
+<p>Edit a file, or open an http(s) link after you confirm.</p>
+<p class="muted">Syntax: <code>open file-or-url</code></p>
+<p>Example: open https://example.com</p>
+</section>
+<h2>Shell</h2>
+<section id="man">
+<h3>man</h3>
+<p>Open this guide, at one command if you name it.</p>
+<p class="muted">Syntax: <code>man [command]</code></p>
+<p>Example: man grep</p>
+</section>
+<section id="guide">
+<h3>guide</h3>
+<p>Open this guide.</p>
+<p class="muted">Syntax: <code>guide</code></p>
+</section>
+<section id="help">
+<h3>help</h3>
+<p>List all commands.</p>
+<p class="muted">Syntax: <code>help</code></p>
+<pre><b>$ help</b>
+alias  cat  cd  chmod  clear  cp  date  diff  du  echo  env  export  file  find  grep  guide  gunzip  gzip  head  help  history  less  ln  ls  man  mkdir  mv  nano  open  pwd  reset  rm  rmdir  sort  tail  touch  unalias  uniq  wc  xargs
+</pre>
+</section>
+<section id="history">
+<h3>history</h3>
+<p>Show past commands. !! repeats the last one, !n repeats line n.</p>
+<p class="muted">Syntax: <code>history</code></p>
+<pre><b>$ history</b>
+    1  echo -e "banana\napple\napple" &gt; fruits.txt; echo -e "banana\ncherry" &gt; other.txt; mkdir docs; echo hello &gt; docs/note.txt
+    2  history
+    3  history
+</pre>
+</section>
+<section id="alias">
+<h3>alias</h3>
+<p>Create a shortcut. No aliases are predefined. It lasts until reload and cannot contain pipes or redirects.</p>
+<p class="muted">Syntax: <code>alias name='command'</code></p>
+<pre><b>$ alias ll='ls -l'; alias</b>
+alias ll='ls -l'
+</pre>
+</section>
+<section id="unalias">
+<h3>unalias</h3>
+<p>Remove a shortcut.</p>
+<p class="muted">Syntax: <code>unalias name</code></p>
+<pre><b>$ alias l='ls'; unalias l; alias</b>
+
+</pre>
+</section>
+<section id="export">
+<h3>export</h3>
+<p>Set a variable for this session.</p>
+<p class="muted">Syntax: <code>export NAME=value</code></p>
+<pre><b>$ export X=hi; echo "$X"</b>
+hi
+</pre>
+</section>
+<section id="env">
+<h3>env</h3>
+<p>List variables.</p>
+<p class="muted">Syntax: <code>env</code></p>
+<pre><b>$ env</b>
+HOME=/home/user
+USER=user
+PWD=/home/user
+</pre>
+</section>
+<section id="date">
+<h3>date</h3>
+<p>Show date and time.</p>
+<p class="muted">Syntax: <code>date [+%Y-%m-%d %H:%M:%S]</code></p>
+<pre><b>$ date +%Y-%m-%d</b>
+2026-12-25
+</pre>
+</section>
+<section id="clear">
+<h3>clear</h3>
+<p>Clear the screen.</p>
+<p class="muted">Syntax: <code>clear</code></p>
+</section>
+<section id="reset">
+<h3>reset</h3>
+<p>Delete all files and restore defaults, after you confirm.</p>
+<p class="muted">Syntax: <code>reset</code></p>
+</section>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "browser-linux",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server.js", "guide": "node tools/build-help.js", "test": "node test/shell.test.js && node test/tests.js" },
+  "dependencies": { "express": "^4.21.0" }
+}

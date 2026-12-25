@@ -1,0 +1,23 @@
+:root { --bg:#101a24; --bar:#1b2937; --text:#d8e1e8; --ok:#7fd88f; --err:#ff8a80; --dir:#82b7ff; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: var(--bg); color: var(--text);
+  font: 15px/1.45 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+header { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .5rem 1rem; background: var(--bar); }
+header span { margin-right: auto; }
+button, .button { font: inherit; color: inherit; background: none; border: 1px solid #51687d; padding: .2rem .7rem; cursor: pointer; }
+button:focus-visible, .button:focus-within { outline: 2px solid var(--dir); }
+main { flex: 1; overflow: auto; padding: 1rem; }
+#output { white-space: pre-wrap; overflow-wrap: anywhere; }
+.error { color: var(--err); }
+.dir { color: var(--dir); }
+#line { display: flex; gap: 1ch; }
+#prompt { color: var(--ok); }
+#input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 0; background: none; color: inherit; font: inherit; }
+#viewer { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--bg); }
+#viewer div { background: var(--bar); padding: .4rem 1rem; }
+#viewer textarea { flex: 1; resize: none; border: 0; padding: 1rem; background: var(--bg); color: var(--text); font: inherit; }
+a.button { text-decoration: none; }
+a.button { text-decoration: none; }
+#viewer nav { display: flex; gap: .5rem; padding: .5rem 1rem; background: var(--bar); }
+body, #viewer { height: 100dvh; }
