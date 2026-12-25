@@ -16,4 +16,4 @@ The app is static: only the `public/` folder is needed.
 - Netlify or Cloudflare Pages: publish directory `public`, no build command.
 - Node host: build `npm install`, start `npm start`.
 
-Each visitor's files stay in their own browser. Changing the site's domain hides them, so export first.
+Each visitor's files stay in their own browser and are not transferable between browsers or site domains.

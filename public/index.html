@@ -10,13 +10,19 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="watermark" aria-hidden="true">Ishu Agrawal</div>
   <header>
     <span>browser-linux</span>
-    <a class="button" href="help.html" target="_blank" rel="noopener">Command guide</a>
-    <button id="export">Export files</button>
-    <label class="button">Import files<input id="import" type="file" accept=".json" hidden></label>
+    <button id="guide" type="button">Command guide</button>
     <button id="reset">Reset files</button>
   </header>
+  <dialog id="guide-dialog" aria-labelledby="guide-title">
+    <div class="guide-toolbar">
+      <span id="guide-title">Command guide</span>
+      <button id="close-guide" type="button" aria-label="Close command guide">&#215;</button>
+    </div>
+    <iframe id="guide-frame" title="Command guide"></iframe>
+  </dialog>
   <main id="screen">
     <div id="output" aria-live="polite"></div>
     <form id="line" autocomplete="off">

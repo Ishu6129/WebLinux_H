@@ -118,7 +118,7 @@ writeFileSync(new URL('../public/help.html', import.meta.url), `<!doctype html>
 </head>
 <body>
 <div class="layout">
-<nav aria-label="Commands"><a href="index.html">Back to the terminal</a>
+<nav aria-label="Commands">
 ${nav}</nav>
 <main>
 <h1>Command guide</h1>

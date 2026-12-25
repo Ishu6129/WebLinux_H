@@ -5,7 +5,7 @@ const app = express();
 app.disable('x-powered-by');
 app.use((req, res, next) => {
   res.set({
-    'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'none'",
+    'Content-Security-Policy': `frame-ancestors '${req.path === '/help.html' ? 'self' : 'none'}'; base-uri 'none'`,
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'no-referrer',
   });

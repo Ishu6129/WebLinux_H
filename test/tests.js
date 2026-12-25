@@ -19,7 +19,7 @@ export function runTests() {
   throws(() => fs.remove('d'), 'not empty');
   throws(() => fs.rename('d', 'd/sub'), 'into itself');
   fs.writeFile('__proto__', 'safe');
-  ok(VFS.from(JSON.parse(JSON.stringify(fs.root))).readFile('__proto__') === 'safe', 'export round trip');
+  ok(VFS.from(JSON.parse(JSON.stringify(fs.root))).readFile('__proto__') === 'safe', 'serialized filesystem round trip');
   fs.symlink('loop', 'loop');
   throws(() => fs.readFile('loop'), 'symbolic links');
   return `${passed} tests passed`;

@@ -6,12 +6,18 @@ import { view } from './viewer.js';
 const $ = id => document.getElementById(id);
 let fs = new VFS();
 
-const print = (text, cls = '') => {
+const print = (text, cls = '', kind = 'output-line') => {
   const div = document.createElement('div');
   div.textContent = text;
-  div.className = cls;
+  div.className = [kind, cls].filter(Boolean).join(' ');
   $('output').append(div);
   $('screen').scrollTop = $('screen').scrollHeight;
+};
+const openGuide = (name = '') => {
+  const url = new URL('help.html', location.href);
+  if (name) url.hash = name;
+  $('guide-frame').src = url.href;
+  if (!$('guide-dialog').open) $('guide-dialog').showModal();
 };
 const prompt = () => `user@browser-linux:${fs.cwd.replace(/^\/home\/user(?=\/|$)/, '~')}$`;
 const tabs = new BroadcastChannel('browser-linux');
@@ -28,11 +34,7 @@ const ui = {
   // Persist on every editor save, not only when the editor closes.
   view: (title, text, write) => view(title, text, write && (value => { write(value); persist(); })),
   confirm: text => confirm(text),
-  guide: (name = '') => {
-    const url = name ? `help.html#${name}` : 'help.html';
-    window.open(url, '_blank', 'noopener');
-    print(`Guide opened in a new tab. If it was blocked, open /${url}`);
-  },
+  guide: openGuide,
   clear: () => $('output').replaceChildren(),
   reset: () => $('reset').click(),
   openUrl: url => { if (confirm(`Open ${url} in a new tab?`)) window.open(url, '_blank', 'noopener,noreferrer'); },
@@ -47,7 +49,7 @@ $('line').addEventListener('submit', async e => {
   busy = true;
   const text = $('input').value;
   $('input').value = '';
-  print(`${prompt()} ${text}`);
+  print(`${prompt()} ${text}`, '', 'command-line');
   await run(text);
   busy = false;
   cursor = null;
@@ -92,25 +94,13 @@ $('input').addEventListener('keydown', e => {
 
 $('screen').addEventListener('click', () => { if (!String(getSelection())) $('input').focus(); });
 
-$('export').onclick = () => {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(fs.root)], { type: 'application/json' }));
-  a.download = 'browser-linux.json';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-};
-$('import').onchange = async e => {
-  const file = e.target.files[0];
-  if (!file || !confirm('Replace all files with this import?')) return;
-  try {
-    fs = VFS.from(JSON.parse(await file.text()));
-    attach();
-    await persist();
-    print('Files imported.');
-  } catch (err) { print(`import: ${err.message}`, 'error'); }
-  e.target.value = '';
-  $('prompt').textContent = prompt();
-};
+$('guide').addEventListener('click', () => openGuide());
+$('close-guide').addEventListener('click', () => $('guide-dialog').close());
+$('guide-dialog').addEventListener('click', e => {
+  if (e.target === $('guide-dialog')) $('guide-dialog').close();
+});
+$('guide-dialog').addEventListener('close', () => $('input').focus());
+
 $('reset').onclick = async () => {
   if (!confirm('Delete all files and restore the defaults?')) return;
   fs = new VFS();

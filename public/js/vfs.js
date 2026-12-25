@@ -12,7 +12,7 @@ function node(type, name, { mode, owner = 'root', content = '' } = {}) {
   return n;
 }
 
-// Rebuilds and validates a tree from IndexedDB or an imported file.
+// Rebuilds and validates a tree loaded from IndexedDB.
 function revive(raw, name = '') {
   if (!raw || !['dir', 'file', 'symlink'].includes(raw.type) || !Number.isInteger(raw.mode))
     throw new FsError('invalid filesystem data');
